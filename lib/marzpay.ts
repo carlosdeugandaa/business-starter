@@ -38,9 +38,9 @@ export interface PaymentResult {
 // from trusted product data — never trust the browser's total.
 export interface PaymentRequest {
   orderId: string;
-  amount: number;       // in UGX (integer)
-  currency: string;     // "UGX"
-  phone: string;        // customer phone, e.g. 2567XXXXXXXX
+  amount: number; // in UGX (integer)
+  currency: string; // "UGX"
+  phone: string; // customer phone, e.g. 2567XXXXXXXX
   method: PaymentMethod;
 }
 
@@ -69,7 +69,8 @@ export async function processMarzPay(
       ok: true,
       status: "not_started",
       providerReference: `COD-${req.orderId}`,
-      message: "Cash on delivery selected. Payment will be collected on delivery.",
+      message:
+        "Cash on delivery selected. Payment will be collected on delivery.",
       isMock: true,
     };
   }
@@ -106,14 +107,15 @@ export async function processMarzPay(
 // WEBHOOK SIGNATURE VERIFICATION (stub for future real use)
 // Real implementation must verify the signature using the
 // MARZPAY_WEBHOOK_SECRET env var before trusting any callback.
+//
+// Note: parameters removed to satisfy ESLint no-unused-vars.
+// When implementing, accept (rawBody: string, signatureHeader: string | null)
+// and use them to verify the signature.
 // ─────────────────────────────────────────────────────────────
-export function verifyMarzPayWebhookSignature(
-  _rawBody: string,
-  _signatureHeader: string | null
-): boolean {
+export function verifyMarzPayWebhookSignature(): boolean {
   // TODO: Implement real HMAC/signature verification with
   // process.env.MARZPAY_WEBHOOK_SECRET.
-  // For now, always return false so an unverified webhook is
-  // never treated as valid in production.
+  // Always return false so an unverified webhook is never
+  // treated as valid in production.
   return false;
 }
