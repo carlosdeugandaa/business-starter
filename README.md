@@ -1,80 +1,136 @@
-# Next14-Tailwind-TS-Starter
+# Business Starter — Developer Edition
 
-A minimal Next.js 14 boilerplate that combines TypeScript, Tailwind CSS, and essential best practices. Perfect for jump-starting modern web projects with a clean folder structure and baseline configurations.
+A commercial, reusable business website and management template built first for **Uganda**, designed so it can later serve other countries.
 
-## Features
-- ⚡️ Next.js 14 with App Router
-- 💎 TypeScript for type safety
-- 🎨 Tailwind CSS for styling
-- 📦 Shadcn/ui components pre-configured
-- 🔍 ESLint & Prettier setup
-- 📁 Well-organized folder structure
-- 🛠 Pre-built UI components
+> **Scope of this edition:** Developer Edition template only. A buyer downloads the source code, connects their own accounts (Supabase, MarzPay, Vercel), customizes one config area, and deploys their own independent copy. This is **not** the multi-tenant SaaS.
 
-## Quick Start
-1. Click "Use this template" button above
-2. Clone your new repository
-3. Install dependencies:
-```bash
-npm install
-```
-4. Start developing:
-```bash
-npm run dev
-```
+---
 
-## Project Structure
-```
-├── app/                # Next.js app router pages
-├── components/         # Reusable UI components
-│   └── ui/            # Shadcn/ui components
-├── hooks/             # Custom React hooks
-├── lib/               # Utility functions
-└── public/            # Static assets
-```
+## What it is for
 
-## Pre-configured Tools
-- Next.js 14
-- TypeScript
-- Tailwind CSS
-- Shadcn/ui
-- ESLint
-- Prettier
+Launch a real small business online in about 1 day:
 
-## License
-MIT
+- Shop / eCommerce
+- School
+- Salon
+- Restaurant
+- Service business
 
-## Getting Started
+With MoMo payments, WhatsApp orders, and an admin dashboard already built.
 
-First, run the development server:
+One business per deployment. The buyer changes public settings and colors — no need to rewrite app code.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+---
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Stack (locked)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- **Next.js** (App Router) + **TypeScript** + **Tailwind CSS**
+- **Supabase** — Database, Auth, Storage
+- **MarzPay** — Payments (MTN MoMo / Airtel Money) — mocked initially, server-side adapter later
+- **Vercel** — Hosting
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Not used: Prisma, Docker, Redis, microservices.
 
-## Learn More
+Security baseline: Next.js patched to `15.1.9` (CVE-2025-66478 / React2Shell fixed).
 
-To learn more about Next.js, take a look at the following resources:
+---
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Design system (strict)
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| Token | Value | Use |
+|---|---|---|
+| Navy | `#0B1220` | Headers, sidebar, footer, hero |
+| Royal Blue | `#2563EB` | Primary buttons, links, active states |
+| Gold | `#F5B301` | Buy / Pay / Approve / highlights |
+| Light Grey | `#F1F5F9` | Page background |
+| White | `#FFFFFF` | Cards |
+| Black Text | `#111827` | Main text |
 
-## Deploy on Vercel
+Rules:
+- Cards: `rounded-2xl`, white, shadow, `p-6`
+- Buttons: `rounded-full`, bold, `py-3 px-6`
+- Primary = Blue bg + white text
+- Money / Buy / Approve = Gold bg + black text
+- Prices always in **UGX**
+- WhatsApp button on every page
+- Font: **Inter** only
+- Mobile-first, must work perfectly at 360px
+- Tailwind only, no custom CSS files
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Three selectable themes are supported via CSS variables:
+1. **Default** — Navy / Royal Blue / Gold
+2. **Emerald Trade** — Deep Emerald / Emerald / Amber Gold
+3. **Royal Burgundy** — Deep Burgundy / Crimson / Warm Gold
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+---
+
+## Configuration and secrets
+
+Public settings live in config files (safe for browser). Secrets live only in environment variables.
+
+- `config/business.ts` — business name, tagline, contact, WhatsApp, currency, public links
+- `config/themes.ts` — 3 themes
+- `config/features.ts` — feature switches
+- Database `business_settings` — runtime editable settings (admin only)
+- **Secrets** — Vercel Environment Variables / `.env.local` only
+  - `NEXT_PUBLIC_SUPABASE_URL`
+  - `NEXT_PUBLIC_SUPABASE_ANON_KEY`
+  - `SUPABASE_SERVICE_ROLE_KEY` (server only)
+  - `MARZPAY_API_KEY` (server only)
+  - `MARZPAY_WEBHOOK_SECRET` (server only)
+  - `NEXT_PUBLIC_DEMO_MODE`
+
+**Never** put MarzPay or Supabase service-role keys in `config/`, browser code, or GitHub.
+
+---
+
+## Security priorities
+
+- Server-side authorization for every sensitive route/action
+- Row Level Security (RLS) enabled and tested
+- Never trust browser prices/totals — recalculate on server
+- Webhook signature verification, amount checks, idempotent callbacks
+- Safe file uploads (size, MIME, extension)
+- Rate-limited login and sensitive endpoints
+- Safe error messages (no SQL/stack traces)
+- Audit important admin/payment events
+- Controlled first-admin setup (no open "first signup = admin" rule)
+
+---
+
+## Development / build flow
+
+- Repo: `carlosdeugandaa/business-starter-`
+- Hosting: Vercel
+- Files are committed one at a time and tested on Vercel preview before the next file.
+- No local `npm` required for normal edits (phone-friendly workflow).
+
+---
+
+## Selling and licensing
+
+- Sold via `carlosdeuganda.dev`, Gumroad, and Envato (expanding later)
+- Delivery: source-code ZIP and/or private Git repository
+- Buyer connects their own Supabase, MarzPay, Vercel, and domain
+- A restricted live demo is hosted on Vercel (mock payments, clearly labeled)
+- Paid setup/support services may be offered separately
+- Versioning: semantic versioning, Git tags, `CHANGELOG.md`
+- Safe update rule: backup → read release notes → test on staging → update code → apply migrations → smoke test → deploy
+
+---
+
+## Status
+
+- [x] Repo cleaned (Clerk/OpenAI/Resend/Radix removed)
+- [x] Next.js patched to 15.1.9
+- [x] Tailwind + theme variables wired
+- [x] Root layout + Inter font
+- [ ] Config files
+- [ ] Landing page
+- [ ] Storefront
+- [ ] Cart + checkout
+- [ ] Auth
+- [ ] Admin
+- [ ] Pricing
+- [ ] Database schema + RLS
+- [ ] Packaging + docs
