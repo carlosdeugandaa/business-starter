@@ -1,10 +1,19 @@
 /* app/globals.css */
+/* ─────────────────────────────────────────────────────────────
+   Business Starter — Global Styles
+   Tailwind directives + theme CSS variables.
+   The active theme is applied by setting data-theme on <html>
+   (wired later in the theme controller). No other fonts, no
+   custom frameworks. Mobile-first.
+   ───────────────────────────────────────────────────────────── */
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* Default theme tokens (Navy / Royal Blue / Gold) */
-:root {
+/* ── Default theme: Navy & Gold ─────────────────────────────── */
+:root,
+[data-theme="default"] {
   --color-navy: #0B1220;
   --color-primary: #2563EB;
   --color-gold: #F5B301;
@@ -13,7 +22,45 @@
   --color-text: #111827;
 }
 
+/* ── Theme 2: Emerald Trade ─────────────────────────────────── */
+[data-theme="emerald"] {
+  --color-navy: #052E2B;
+  --color-primary: #059669;
+  --color-gold: #F59E0B;
+  --color-bg: #F1F5F9;
+  --color-surface: #FFFFFF;
+  --color-text: #111827;
+}
+
+/* ── Theme 3: Royal Burgundy ────────────────────────────────── */
+[data-theme="burgundy"] {
+  --color-navy: #1F0A14;
+  --color-primary: #9F1239;
+  --color-gold: #FBBF24;
+  --color-bg: #F8F5F5;
+  --color-surface: #FFFFFF;
+  --color-text: #111827;
+}
+
+/* Base body styles */
 body {
   background-color: var(--color-bg);
   color: var(--color-text);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Smooth micro-interactions for buttons/links (subtle, not flashy) */
+button,
+a {
+  transition: background-color 150ms ease, color 150ms ease,
+    border-color 150ms ease, transform 150ms ease;
+}
+
+/* Respect users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  button,
+  a {
+    transition: none;
+  }
 }
