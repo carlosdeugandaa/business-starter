@@ -1,3 +1,4 @@
+# Sales Website
 # Business Starter — Developer Edition
 
 A commercial, reusable business website and management template built first for **Uganda**, designed so it can later serve other countries.
