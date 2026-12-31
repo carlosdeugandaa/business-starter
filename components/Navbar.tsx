@@ -24,6 +24,8 @@ const navLinks = [
   { label: "Shop", href: "/shop" },
   { label: "Templates", href: "/#templates" },
   { label: "Pricing", href: "/pricing" },
+  { label: "Demo", href: businessConfig.liveDemoUrl },
+  { label: "Buy", href: businessConfig.buyUrl },
   { label: "Admin", href: "/admin" },
 ];
 

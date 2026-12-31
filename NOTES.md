@@ -115,3 +115,23 @@ Running log of every decision, file, and security step for the **Developer Editi
 - **Results:** -
 - **Notes:** Inserted a new heading line '# Sales Website' at the very top of README.md without altering existing content.
 - **Git commit:** pending
+
+## 2026-12-31 02:21 UTC — Edit components/Navbar.tsx and components/Footer.tsx with mi
+- **Goal:** Edit components/Navbar.tsx and components/Footer.tsx with minimal changes. Do not rewrite the whole files — use the replace action only. In Navbar.tsx, replace the navLinks array so Home points to /, Templates points to /#templates, Pricing points to /pricing, and add Demo (href businessConfig.liveDemoUrl) and Buy (href businessConfig.buyUrl). In Footer.tsx, replace the footerLinks array so Home points to /, Templates points to /#templates, Pricing points to /pricing, Demo points to businessConfig.liveDemoUrl, and Buy points to businessConfig.buyUrl. Keep all existing classes, icons, mobile menu, WhatsApp CTA, comments and layout. Only update link targets.
+- **Files added:** none
+- **Files modified:** components/Navbar.tsx, components/Footer.tsx
+- **Files deleted:** none
+- **Commands run:** none
+- **Results:** -
+- **Notes:** Replaced navLinks and footerLinks arrays to point Home, Templates, Pricing correctly and added Demo and Buy links using businessConfig URLs, preserving existing structure and other links.
+- **Git commit:** pending
+
+## 2026-12-31 02:22 UTC — chore: Edit components/Navbar.tsx and components/Footer.tsx 
+- **Goal:** chore: Edit components/Navbar.tsx and components/Footer.tsx with mi
+- **Files added:** none
+- **Files modified:** none
+- **Files deleted:** none
+- **Commands run:** none
+- **Results:** -
+- **Notes:** Auto-logged by git_manager.commit_all
+- **Git commit:** (pending)

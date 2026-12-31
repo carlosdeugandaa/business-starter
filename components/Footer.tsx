@@ -17,9 +17,10 @@ import { businessConfig } from "@/config/business";
 // Quick links shown in the footer.
 const footerLinks = [
   { label: "Home", href: "/" },
-  { label: "Shop", href: "/shop" },
+  { label: "Templates", href: "/#templates" },
   { label: "Pricing", href: "/pricing" },
-  { label: "Admin", href: "/admin" },
+  { label: "Demo", href: businessConfig.liveDemoUrl },
+  { label: "Buy", href: businessConfig.buyUrl },
 ];
 
 // Build a safe wa.me link for the footer contact.
